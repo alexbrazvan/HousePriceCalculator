@@ -13,7 +13,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # în dev e ok așa
+    allow_origins=["*"],  
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -24,7 +24,6 @@ app.mount("/static", StaticFiles(directory="frontend"), name="static")
 # Define the path to the users file
 USERS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "users.json")
 
-# 2. Ruta principală – trimite index.html
 # 2. Ruta principală – trimite index.html
 @app.get("/")
 def home(request: Request):

@@ -11,7 +11,7 @@
     <style>
         /* Background mare cu imagine imobiliară blur */
         body {
-            background: url('https://scontent.fotp3-4.fna.fbcdn.net/v/t39.30808-6/462785001_4724939977732147_1488773998223845485_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=2285d6&_nc_ohc=IiMjbQtKMWMQ7kNvwFcTplq&_nc_oc=AdkYRFaxSXdzk9VFGmz3q2N7eWBZEZBWEu8fE505DjmvxILv3L51vsuL3FD27Yx2AOI&_nc_zt=23&_nc_ht=scontent.fotp3-4.fna&_nc_gid=fAAboAoLPKzQYDNTqdDd9A&oh=00_AfmH0KVMlI0tBOnepNmZ5kgnek6un_BvjYj0LGM7XJyYWw&oe=69353AC8') no-repeat center center fixed;
+            background: url('https://www.besthouseturkey.com/wp-content/uploads/2023/11/What-is-Value-in-Real-Estate.jpg') no-repeat center center fixed;
             background-size: cover;
             backdrop-filter: blur(3px);
             -webkit-backdrop-filter: blur(3px);
@@ -86,7 +86,7 @@
     </style>
 </head>
 <body class="bg-light">
-   <body>
+   
 
 <div class="overlay">
     <div class="container">
@@ -125,7 +125,7 @@
             }
 
             try {
-                // dacă rulezi FastAPI local, adresa e asta:
+                // For FAST API backend:
                 const response = await fetch('http://127.0.0.1:8000/predict', {
                     method: 'POST',
                     headers: {
@@ -140,7 +140,7 @@
                 }
 
                 const data = await response.json();
-                // backend-ul întoarce { "predicted_price": ... }
+                // backend-ul returns predicted price
                 document.getElementById('output').innerText =
                     'Predicted Price from Model: $' + data.predicted_price.toFixed(2);
 
@@ -151,6 +151,7 @@
         }
 
         function logout() {
+            sessionStorage.clear();
             window.location.href = '/logout';
         }
     </script>
